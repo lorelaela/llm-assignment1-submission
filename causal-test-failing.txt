@@ -1,0 +1,27 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________ test_future_tokens_do_not_change_earlier_predictions _____________
+
+    def test_future_tokens_do_not_change_earlier_predictions():
+        torch.manual_seed(0)
+        model = GPT(Config(vocab_size=32, context=8, layers=1, heads=2, width=16))
+        model.eval()
+    
+        original = torch.tensor([[1, 2, 3, 4]])
+        changed = torch.tensor([[1, 2, 25, 26]])
+    
+        with torch.no_grad():
+            original_logits, _ = model(original)
+            changed_logits, _ = model(changed)
+    
+>       torch.testing.assert_close(original_logits[:, :2], changed_logits[:, :2])
+E       AssertionError: Tensor-likes are not close!
+E       
+E       Mismatched elements: 64 / 64 (100.0%)
+E       Greatest absolute difference: 0.016606085002422333 at index (0, 1, 21) (up to 1e-05 allowed)
+E       Greatest relative difference: 10.668466567993164 at index (0, 0, 21) (up to 1.3e-06 allowed)
+
+assignment1/tests/test_student.py:21: AssertionError
+=========================== short test summary info ============================
+FAILED assignment1/tests/test_student.py::test_future_tokens_do_not_change_earlier_predictions
+1 failed in 1.47s
